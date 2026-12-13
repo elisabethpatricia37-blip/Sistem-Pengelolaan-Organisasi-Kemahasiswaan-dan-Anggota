@@ -47,4 +47,30 @@ void findRelation(
     ListAnggota LA
 );
 
+
+void showChildDariParent(
+    ListRelasi LR,
+    ListOrganisasi LO
+);
+
+void showParentDariChild(
+    ListRelasi LR,
+    ListAnggota LA
+);
+
+void showParentDenganChild(
+    ListRelasi LR,
+    ListOrganisasi LO
+);
+
+void showChildDenganParent(
+    ListRelasi LR,
+    ListAnggota LA
+);
+
+void countChildDariParent(
+    ListRelasi LR,
+    ListOrganisasi LO
+);
+
 #endif

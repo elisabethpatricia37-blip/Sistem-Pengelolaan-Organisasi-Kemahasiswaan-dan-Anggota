@@ -10,8 +10,6 @@ struct ListRelasi;
 struct Organisasi {
     string idOrganisasi;
     string namaOrganisasi;
-    string bidang;
-    int tahunBerdiri;
 
     Organisasi* next;
 };

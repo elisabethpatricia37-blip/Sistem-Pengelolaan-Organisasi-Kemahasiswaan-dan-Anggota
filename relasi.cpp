@@ -174,3 +174,217 @@ void findRelation(
     cout << "Tahun Kepengurusan: "
          << r->tahunKepengurusan << endl;
 }
+
+void showChildDariParent(
+    ListRelasi LR,
+    ListOrganisasi LO
+) {
+    string id;
+
+    cout << "\nMasukkan ID Organisasi: ";
+    getline(cin, id);
+
+    Organisasi* parent = findParent(LO, id);
+
+    if (parent == nullptr) {
+        cout << "Organisasi tidak ditemukan!\n";
+        return;
+    }
+
+    cout << "\n=== ANGGOTA ORGANISASI ===\n";
+    cout << "Organisasi: " << parent->namaOrganisasi << endl;
+
+    bool ditemukan = false;
+    Relasi* r = LR.head;
+
+    while (r != nullptr) {
+        if (r->parent == parent) {
+            ditemukan = true;
+
+            cout << "\nNIM     : " << r->child->nim;
+            cout << "\nNama    : " << r->child->nama;
+            cout << "\nJabatan : " << r->jabatan;
+            cout << "\nTahun   : " << r->tahunKepengurusan;
+            cout << "\n-------------------------\n";
+        }
+
+        r = r->next;
+    }
+
+    if (!ditemukan) {
+        cout << "Organisasi belum memiliki anggota.\n";
+    }
+}
+
+
+void showParentDariChild(
+    ListRelasi LR,
+    ListAnggota LA
+) {
+    string nim;
+
+    cout << "\nMasukkan NIM Anggota: ";
+    getline(cin, nim);
+
+    Anggota* child = findChild(LA, nim);
+
+    if (child == nullptr) {
+        cout << "Anggota tidak ditemukan!\n";
+        return;
+    }
+
+    cout << "\n=== ORGANISASI YANG DIIKUTI ===\n";
+    cout << "Nama Anggota: " << child->nama << endl;
+
+    bool ditemukan = false;
+    Relasi* r = LR.head;
+
+    while (r != nullptr) {
+        if (r->child == child) {
+            ditemukan = true;
+
+            cout << "\nID Organisasi: "
+                 << r->parent->idOrganisasi;
+
+            cout << "\nNama Organisasi: "
+                 << r->parent->namaOrganisasi;
+
+            cout << "\nJabatan: " << r->jabatan;
+            cout << "\nTahun: " << r->tahunKepengurusan;
+            cout << "\n-------------------------\n";
+        }
+
+        r = r->next;
+    }
+
+    if (!ditemukan) {
+        cout << "Anggota belum mengikuti organisasi.\n";
+    }
+}
+
+
+void showParentDenganChild(
+    ListRelasi LR,
+    ListOrganisasi LO
+) {
+    Organisasi* p = LO.head;
+
+    cout << "\n=== ORGANISASI BESERTA ANGGOTA ===\n";
+
+    if (p == nullptr) {
+        cout << "Data organisasi kosong!\n";
+        return;
+    }
+
+    while (p != nullptr) {
+        cout << "\nID Organisasi: " << p->idOrganisasi;
+        cout << "\nNama: " << p->namaOrganisasi;
+
+        bool ditemukan = false;
+        Relasi* r = LR.head;
+
+        while (r != nullptr) {
+            if (r->parent == p) {
+                ditemukan = true;
+
+                cout << "\nAnggota: " << r->child->nama;
+                cout << "\nNIM: " << r->child->nim;
+                cout << "\nJabatan: " << r->jabatan;
+                cout << "\nTahun Kepengurusan: "
+                     << r->tahunKepengurusan << endl;
+            }
+
+            r = r->next;
+        }
+
+        if (!ditemukan) {
+            cout << "Belum memiliki anggota.\n";
+        }
+
+        cout << "-----------------------------\n";
+
+        p = p->next;
+    }
+}
+
+void showChildDenganParent(
+    ListRelasi LR,
+    ListAnggota LA
+) {
+    Anggota* p = LA.head;
+
+    cout << "\n=== ANGGOTA BESERTA ORGANISASI ===\n";
+
+    if (p == nullptr) {
+        cout << "Data anggota kosong!\n";
+        return;
+    }
+
+    while (p != nullptr) {
+        cout << "\nNIM: " << p->nim;
+        cout << "\nNama: " << p->nama;
+        cout << "\nProgram Studi: " << p->programStudi;
+        cout << "\nSemester: " << p->semester << endl;
+
+        bool ditemukan = false;
+        Relasi* r = LR.head;
+
+        while (r != nullptr) {
+            if (r->child == p) {
+                ditemukan = true;
+
+                cout << "\nOrganisasi: "
+                     << r->parent->namaOrganisasi;
+
+                cout << "\nID Organisasi: "
+                     << r->parent->idOrganisasi;
+
+                cout << "\nJabatan: " << r->jabatan;
+                cout << "\nTahun Kepengurusan: "
+                     << r->tahunKepengurusan << endl;
+            }
+
+            r = r->next;
+        }
+
+        if (!ditemukan) {
+            cout << "Belum mengikuti organisasi.\n";
+        }
+
+        cout << "-----------------------------\n";
+
+        p = p->next;
+    }
+}
+
+void countChildDariParent(
+    ListRelasi LR,
+    ListOrganisasi LO
+) {
+    string id;
+    int jumlah = 0;
+
+    cout << "\nMasukkan ID Organisasi: ";
+    getline(cin, id);
+
+    Organisasi* parent = findParent(LO, id);
+
+    if (parent == nullptr) {
+        cout << "Organisasi tidak ditemukan!\n";
+        return;
+    }
+
+    Relasi* r = LR.head;
+
+    while (r != nullptr) {
+        if (r->parent == parent) {
+            jumlah++;
+        }
+
+        r = r->next;
+    }
+
+    cout << "\nJumlah anggota organisasi "
+         << parent->namaOrganisasi
+         << " adalah " << jumlah << endl;
+}

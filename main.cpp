@@ -36,8 +36,13 @@ int main() {
 
         cout << "10. Tampilkan Seluruh Organisasi\n";
         cout << "11. Tampilkan Seluruh Anggota\n";
+        cout << "12. Tampilkan Anggota dari Organisasi Tertentu\n";
+        cout << "13. Tampilkan Organisasi dari Anggota Tertentu\n";
+        cout << "14. Tampilkan Organisasi beserta Anggota dan Relasi\n";
+        cout << "15. Tampilkan Anggota beserta Organisasi dan Relasi\n";
+        cout << "16. Count Anggota dari Organisasi Tertentu\n";
 
-        cout << "0. Keluar\n";
+        cout << "\n0. Keluar\n";
         cout << "========================================\n";
         cout << "Masukkan pilihan: ";
 
@@ -88,6 +93,26 @@ int main() {
 
             case 11:
                 showAllChild(LA);
+                break;
+
+            case 12:
+                showChildDariParent(LR, LO);
+                break;
+
+            case 13:
+                showParentDariChild(LR, LA);
+                break;
+
+            case 14:
+                showParentDenganChild(LR, LO);
+                break;
+
+            case 15:
+                showChildDenganParent(LR, LA);
+                break;
+
+            case 16:
+                countChildDariParent(LR, LO);
                 break;
 
             case 0:
