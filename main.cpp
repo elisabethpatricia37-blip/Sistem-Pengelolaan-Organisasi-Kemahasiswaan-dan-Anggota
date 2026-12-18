@@ -41,6 +41,11 @@ int main() {
         cout << "14. Tampilkan Organisasi beserta Anggota dan Relasi\n";
         cout << "15. Tampilkan Anggota beserta Organisasi dan Relasi\n";
         cout << "16. Count Anggota dari Organisasi Tertentu\n";
+        cout << "17. Count Organisasi dari Anggota Tertentu\n";
+        cout << "18. Count Anggota tanpa Organisasi\n";
+        cout << "19. Count Organisasi tanpa Anggota\n";
+        cout << "20. Edit Relasi\n";
+
 
         cout << "\n0. Keluar\n";
         cout << "========================================\n";
@@ -113,6 +118,21 @@ int main() {
 
             case 16:
                 countChildDariParent(LR, LO);
+                break;
+            case 17:
+                countParentDariChild(LR, LA);
+                break;
+
+            case 18:
+                countChildTanpaParent(LR, LA);
+                break;
+
+            case 19:
+                countParentTanpaChild(LR, LO);
+                break;
+
+            case 20:
+                editRelasi(LR, LO, LA);
                 break;
 
             case 0:
